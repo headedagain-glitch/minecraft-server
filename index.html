@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Server</title>
+  <meta name="description" content="Premium Minecraft server website with ranks, features, and community links." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #b9c2d0;
+      --green: #67e8a5;
+      --green-dark: #2dd4bf;
+      --blue: #60a5fa;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(34,197,94,0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(59,130,246,0.15), transparent 28%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hero {
+      padding: 44px 0 72px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(103,232,165,0.35);
+      background: rgba(103,232,165,0.12);
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.98;
+      margin: 0;
+      max-width: 640px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 20px 0 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      display: inline-block;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #04110c;
+      box-shadow: 0 10px 30px rgba(45, 212, 191, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+      max-width: 560px;
+    }
+
+    .stat, .card, .price-card, .feature {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+
+    .hero-panel {
+      border-radius: 30px;
+      padding: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel-inner {
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(10,15,30,0.96), rgba(12,18,35,0.9));
+      border: 1px solid rgba(103,232,165,0.18);
+    }
+
+    .mini-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-box {
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 105px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+
+    .mini-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin: 0 0 12px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .feature-preview {
+      height: 120px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(103,232,165,0.15), rgba(96,165,250,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .feature h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 0.95rem; }
+
+    .pricing-wrap {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .price-card {
+      border-radius: 28px;
+      padding: 24px;
+    }
+
+    .price-card.popular {
+      background: rgba(103,232,165,0.1);
+      border-color: rgba(103,232,165,0.35);
+    }
+
+    .popular-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #032013;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin: 8px 0 8px;
+    }
+
+    .price-card p { color: var(--muted); line-height: 1.65; }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.16);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #dde5f0;
+    }
+
+    .cta {
+      text-align: center;
+      padding-bottom: 90px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .features,
+      .pricing {
+        grid-template-columns: 1fr;
+      }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; }
+      .stat-grid,
+      .mini-grid,
+      .features { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      .hero { padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="logo">Minecraft Server</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#join">Join</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="badge">Minecraft Website Design</div>
+        <h1>Join the world. Upgrade your rank. Stand out.</h1>
+        <p>
+          A clean, premium Minecraft server website made to help your server look professional,
+          grow your community, and make it easier for players to buy ranks, perks, and upgrades.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#pricing">View Pricing</a>
+          <a class="btn btn-secondary" href="#features">See Features</a>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><strong>Fast</strong><span>Launch-ready layout</span></div>
+          <div class="stat"><strong>Clean</strong><span>Modern premium look</span></div>
+          <div class="stat"><strong>Built</strong><span>To convert visitors</span></div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-inner">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+            <div>
+              <div style="color:var(--muted);font-size:0.92rem;">Featured Project</div>
+              <div style="font-size:1.8rem;font-weight:800;">SkyBlock Storefront</div>
+            </div>
+            <div style="padding:8px 12px;border-radius:12px;background:rgba(103,232,165,0.13);color:var(--green);font-size:0.9rem;">Live Style</div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-box"><small>Hero</small><strong>Ranks, crates, cosmetics</strong></div>
+            <div class="mini-box"><small>Trust</small><strong>Community stats + social proof</strong></div>
+            <div class="mini-box"><small>Shop</small><strong>Clear packages people understand fast</strong></div>
+            <div class="mini-box"><small>CTA</small><strong>Designed to convert clicks</strong></div>
+          </div>
+
+          <div style="margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <div style="color:var(--muted);font-size:0.9rem;margin-bottom:8px;">Example server headline</div>
+            <div style="font-size:1.2rem;font-weight:800;">Play with friends. Unlock perks. Build your name.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>What your server site can include</h2>
+        <p>
+          This layout is perfect for Minecraft servers, communities, stores, and creators who want a site that feels real and polished.
+        </p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-preview"></div>
+          <h3>Server ranks section</h3>
+          <p>Show players exactly what each rank gives them with clean cards and strong call-to-action buttons.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-preview"></div>
+          <h3>Trailer and screenshots</h3>
+          <p>Display your world, custom builds, and gameplay clips so people immediately understand the vibe.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-preview"></div>
+          <h3>Discord and community links</h3>
+          <p>Make it easy for players to join your Discord, connect with staff, and stay in your community.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-preview"></div>
+          <h3>Store-ready landing page</h3>
+          <p>Perfect for ranks, crates, keys, and cosmetics with sections built to guide people toward buying.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-wrap">
+    <div class="container">
+      <div class="section-head" style="text-align:center;max-width:800px;margin:0 auto;">
+        <h2>Simple pricing</h2>
+        <p>Good for testing an offer, growing a server brand, or launching a full server storefront.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="price-card">
+          <div style="font-size:1.6rem;font-weight:800;">Starter</div>
+          <div class="price">$9</div>
+          <p>Perfect for a smaller server or a quick landing page with your basic info and links.</p>
+          <ul class="list">
+            <li>1 custom landing page</li>
+            <li>Mobile friendly layout</li>
+            <li>Discord and join links</li>
+            <li>Fast setup</li>
+          </ul>
+        </div>
+
+        <div class="price-card popular">
+          <div class="popular-tag">MOST POPULAR</div>
+          <div style="font-size:1.6rem;font-weight:800;">Creator</div>
+          <div class="price">$29</div>
+          <p>A polished homepage for creators, Minecraft servers, or communities that want a stronger brand.</p>
+          <ul class="list">
+            <li>Premium homepage</li>
+            <li>Store or ranks section</li>
+            <li>FAQ and trailer section</li>
+            <li>Contact section</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <div style="font-size:1.6rem;font-weight:800;">Realm+</div>
+          <div class="price">$79</div>
+          <p>For serious launches that want a stronger design, more sections, and a better first impression.</p>
+          <ul class="list">
+            <li>Custom multi-section design</li>
+            <li>Animated hero style</li>
+            <li>Pricing or shop layout</li>
+            <li>Launch-ready structure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="cta">
+    <div class="container">
+      <div class="section-head" style="max-width:760px;margin:0 auto;text-align:center;">
+        <h2>Want this customized for your server?</h2>
+        <p>
+          Replace the text, sections, server name, prices, screenshots, Discord link, and store buttons with your own branding.
+        </p>
+      </div>
+      <div class="actions" style="justify-content:center;">
+        <a class="btn btn-primary" href="#">Start Your Site</a>
+        <a class="btn btn-secondary" href="#">Get a Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Built for Minecraft communities, creators, and servers.</div>
+  </footer>
+</body>
+</html>
