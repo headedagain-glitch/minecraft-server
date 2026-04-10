@@ -6,32 +6,188 @@
   <title>SIN | Minecraft Skripter</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: #0b0d10; color: #e7e7e7; font-family: Arial, Helvetica, sans-serif; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px; }
-    header { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 32px; }
-    .top { display: flex; gap: 24px; justify-content: space-between; align-items: end; flex-wrap: wrap; }
-    .tag { color: #7d7d7d; font-size: 12px; text-transform: uppercase; letter-spacing: .22em; }
-    h1 { margin: 12px 0 0; font-size: 48px; line-height: 1.05; color: #fff; }
-    .lead { margin-top: 16px; max-width: 720px; color: #c7c7c7; line-height: 1.8; font-size: 15px; }
-    .card { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); padding: 18px; min-width: 280px; }
-    .section { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.08); }
-    .grid { display: grid; gap: 36px; grid-template-columns: 1.2fr .8fr; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .chip { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); padding: 10px 12px; font-size: 14px; }
-    .job { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); padding: 22px; margin-top: 18px; }
-    .jobtop { display: flex; gap: 16px; justify-content: space-between; align-items: start; flex-wrap: wrap; }
-    .job h3 { margin: 0; font-size: 30px; color: #fff; }
-    .role { margin-top: 6px; color: #cfcfcf; }
-    .time { color: #7c7c7c; font-size: 14px; }
-    .desc { margin-top: 14px; color: #c7c7c7; line-height: 1.8; font-size: 15px; max-width: 760px; }
-    ul { margin: 14px 0 0; padding: 0; list-style: none; }
-    li { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 14px; margin-top: 10px; color: #cdcdcd; line-height: 1.8; font-size: 15px; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    footer { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; color: #7f7f7f; font-size: 14px; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0b0d10;
+      color: #e7e7e7;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 32px;
+    }
+
+    .top {
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      color: #dddddd;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    h1 {
+      margin: 12px 0 0;
+      font-size: 48px;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .lead {
+      margin-top: 16px;
+      max-width: 720px;
+      color: #8f8f8f;
+      line-height: 1.75;
+      font-size: 13px;
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      padding: 18px;
+      min-width: 280px;
+    }
+
+    .section {
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .grid {
+      display: grid;
+      gap: 36px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #d8d8d8;
+    }
+
+    .job {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.02);
+      padding: 18px 22px;
+      margin-top: 12px;
+    }
+
+    .jobtop {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    .job h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .role {
+      margin-top: 6px;
+      color: #b8b8b8;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .time {
+      color: #7c7c7c;
+      font-size: 14px;
+    }
+
+    .desc {
+      margin-top: 12px;
+      color: #8a8a8a;
+      line-height: 1.7;
+      font-size: 13px;
+      max-width: 760px;
+    }
+
+    ul {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      border-left: 1px solid rgba(255,255,255,0.1);
+      padding-left: 14px;
+      margin-top: 8px;
+      color: #8a8a8a;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      color: #7f7f7f;
+      font-size: 14px;
+    }
+
     @media (max-width: 760px) {
-      h1 { font-size: 34px; }
-      .grid, .two { grid-template-columns: 1fr; }
+      h1 {
+        font-size: 34px;
+      }
+
+      .grid,
+      .two {
+        grid-template-columns: 1fr;
+      }
+
+      .tag {
+        font-size: 18px;
+      }
+
+      .job h3 {
+        font-size: 18px;
+      }
+
+      .role {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
@@ -42,12 +198,18 @@
         <div>
           <div class="tag">Minecraft Portfolio</div>
           <h1>Minecraft coder / skripter</h1>
-          <div class="lead">I work on Skript systems, fixing broken stuff, testing features, and helping maintain server-side systems. Most of my work is around practical server use rather than overdesigned showcase projects.</div>
+          <div class="lead">
+            I work on Skript systems, fixing broken stuff, testing features, and helping maintain server-side systems.
+            Most of my work is around practical server use rather than overdesigned showcase projects.
+          </div>
         </div>
+
         <div class="card">
           <div class="tag">Contact</div>
           <div style="margin-top:12px;font-size:20px;color:#fff;">Discord: Sin/alkinti</div>
-          <div style="margin-top:8px;font-size:14px;color:#9d9d9d;line-height:1.7;">Available for commissions, fixes, and custom server work.</div>
+          <div style="margin-top:8px;font-size:14px;color:#9d9d9d;line-height:1.7;">
+            Available for commissions, fixes, and custom server work.
+          </div>
         </div>
       </div>
     </header>
@@ -57,10 +219,13 @@
         <div>
           <div class="tag">About</div>
           <div class="lead" style="margin-top:14px;max-width:none;">
-            My work is mainly centered around real server needs: fixing issues, cleaning up logic, helping with existing systems, and building features that actually get used.<br><br>
-            I am most comfortable working with Skript-based setups, debugging problems, and improving systems that already exist instead of just making random flashy filler.
+            My work is mainly centered around real server needs: fixing issues, cleaning up logic, helping with existing systems,
+            and building features that actually get used.<br><br>
+            I am most comfortable working with Skript-based setups, debugging problems, and improving systems that already exist
+            instead of just making random flashy filler.
           </div>
         </div>
+
         <div>
           <div class="tag">Main stack</div>
           <div class="chips">
@@ -86,9 +251,12 @@
             <h3>GenixMC</h3>
             <div class="role">Trial Manager / Support Developer</div>
           </div>
-          <div class="time">2022 - Present</div>
+          <div class="time">2026 - Present</div>
         </div>
-        <div class="desc">Still active on the project. Mainly helping with management-side tasks, testing, error fixing, and general support around existing systems.</div>
+        <div class="desc">
+          Still active on the project. Mainly helping with management-side tasks, testing, error fixing,
+          and general support around existing systems.
+        </div>
         <ul>
           <li>Helping find and sort script errors when problems come up</li>
           <li>Testing features and checking if systems break under actual use</li>
@@ -105,7 +273,9 @@
           </div>
           <div class="time">2018 - 2019</div>
         </div>
-        <div class="desc">Worked there in an admin role and also scripted smaller things for free when needed.</div>
+        <div class="desc">
+          Worked there in an admin role and also scripted smaller things for free when needed.
+        </div>
         <ul>
           <li>Handled admin-related server tasks</li>
           <li>Made small Skript edits and features when asked</li>
@@ -122,7 +292,9 @@
           </div>
           <div class="time">2021 - Present</div>
         </div>
-        <div class="desc">Taking commissions for custom systems, fixes, edits, and server-specific Skript work.</div>
+        <div class="desc">
+          Taking commissions for custom systems, fixes, edits, and server-specific Skript work.
+        </div>
         <ul>
           <li>Custom features built around what the server actually needs</li>
           <li>Fixing old broken scripts or rewriting messy ones</li>
@@ -144,10 +316,13 @@
             <li>Testing features before release</li>
           </ul>
         </div>
+
         <div>
           <div class="tag">Notes</div>
           <div class="lead" style="margin-top:14px;max-width:none;">
-            I am more useful on actual server work than on trying to make everything sound bigger than it is. If something is broken, unorganized, or needs to be adjusted properly, that is the kind of work I usually take.<br><br>
+            I am more useful on actual server work than on trying to make everything sound bigger than it is.
+            If something is broken, unorganized, or needs to be adjusted properly, that is the kind of work I usually take.
+            <br><br>
             Best contact is Discord.
           </div>
         </div>
